@@ -1,0 +1,261 @@
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "motion/react";
+import { Link } from "react-router-dom";
+
+const navLinks = [
+  {
+    name: "Home",
+    path: "/",
+  },
+
+  {
+    name: "Toys",
+    path: "/toys",
+    dropdown: [
+      {
+        title: "Soft Toys",
+        items: [
+          { name: "Teddy Bears", path: "/toys/teddy-bears" },
+          { name: "Cute Plushies", path: "/toys/plushies" },
+          { name: "Animal Toys", path: "/toys/animal-toys" },
+          { name: "Pillow Toys", path: "/toys/pillow-toys" },
+        ],
+      },
+
+      {
+        title: "Learning Toys",
+        items: [
+          { name: "Puzzle Games", path: "/toys/puzzles" },
+          { name: "Building Blocks", path: "/toys/blocks" },
+          { name: "STEM Toys", path: "/toys/stem-toys" },
+          { name: "Drawing Kits", path: "/toys/drawing-kits" },
+        ],
+      },
+
+      {
+        title: "Outdoor Toys",
+        items: [
+          { name: "Toy Cars", path: "/toys/cars" },
+          { name: "Ride Ons", path: "/toys/ride-ons" },
+          { name: "Sports Toys", path: "/toys/sports" },
+          { name: "RC Toys", path: "/toys/rc-toys" },
+        ],
+      },
+    ],
+  },
+
+  {
+    name: "Diapers",
+    path: "/diapers",
+    dropdown: [
+      {
+        title: "Baby Care",
+        items: [
+          { name: "Newborn Diapers", path: "/diapers/newborn" },
+          { name: "Premium Care", path: "/diapers/premium" },
+          { name: "Sensitive Wipes", path: "/diapers/wipes" },
+          { name: "Baby Lotion", path: "/diapers/lotion" },
+        ],
+      },
+
+      {
+        title: "Daily Essentials",
+        items: [
+          { name: "Baby Powder", path: "/diapers/powder" },
+          { name: "Baby Soap", path: "/diapers/soap" },
+          { name: "Shampoo", path: "/diapers/shampoo" },
+          { name: "Skin Care", path: "/diapers/skincare" },
+        ],
+      },
+
+      {
+        title: "Popular Products",
+        items: [
+          { name: "Overnight Pants", path: "/diapers/overnight" },
+          { name: "Travel Packs", path: "/diapers/travel" },
+          { name: "Cotton Diapers", path: "/diapers/cotton" },
+          { name: "Combo Packs", path: "/diapers/combo" },
+        ],
+      },
+    ],
+  },
+
+  {
+    name: "New Arrivals",
+    path: "/new-arrivals",
+  },
+
+  {
+    name: "Contact",
+    path: "/contact",
+  },
+];
+
+export default function Navbar() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileDropdown, setMobileDropdown] = useState(null);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 10);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  return (
+    <motion.nav
+      initial={{ y: -40, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.4 }}
+      className="sticky top-0 z-50 bg-white border-b"
+      style={{
+        borderColor: "#f1f1f1",
+        boxShadow: scrolled
+          ? "0 4px 20px rgba(0,0,0,0.06)"
+          : "none",
+      }}
+    >
+      <div className="max-w-7xl mx-auto px-4 lg:px-6 h-[82px] flex items-center justify-between gap-6">
+
+        {/* Logo */}
+        <Link
+          to="/"
+          className="flex items-center gap-3 flex-shrink-0"
+        >
+          <motion.div
+            whileHover={{ scale: 1.05 }}
+            className="w-12 h-12 rounded-2xl bg-black flex items-center justify-center"
+          >
+            <i className="ri-bear-smile-fill text-white text-2xl"></i>
+          </motion.div>
+
+          <div>
+            <h2 className="text-2xl font-black text-black leading-none">
+              TinyJoy
+            </h2>
+
+            <p className="text-[10px] uppercase tracking-[3px] text-gray-400 font-semibold mt-1">
+              Kids Store
+            </p>
+          </div>
+        </Link>
+
+        {/* Desktop Nav */}
+        <ul className="hidden lg:flex items-center gap-2">
+          {navLinks.map((link, index) => (
+            <li
+              key={index}
+              className="relative group"
+            >
+              <Link
+                to={link.path}
+                className="px-4 py-2.5 rounded-xl text-[15px] font-semibold text-gray-700 hover:bg-gray-100 hover:text-black transition duration-300 flex items-center gap-1"
+              >
+                {link.name}
+
+                {link.dropdown && (
+                  <i className="ri-arrow-down-s-line text-lg"></i>
+                )}
+              </Link>
+
+              {/* Dropdown */}
+              {link.dropdown && (
+                <div className="absolute left-0 top-[120%] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 translate-y-3 group-hover:translate-y-0">
+
+                  <div className="w-[720px] bg-white border border-gray-100 rounded-[28px] shadow-[0_20px_60px_rgba(0,0,0,0.08)] p-7">
+
+                    <div className="grid grid-cols-3 gap-8">
+
+                      {link.dropdown.map((section, i) => (
+                        <div key={i}>
+
+                          <h3 className="text-sm font-bold text-black mb-4 uppercase tracking-wide">
+                            {section.title}
+                          </h3>
+
+                          <ul className="flex flex-col gap-3">
+                            {section.items.map((item, idx) => (
+                              <li key={idx}>
+                                <Link
+                                  to={item.path}
+                                  className="text-[15px] text-gray-600 hover:text-black transition duration-300"
+                                >
+                                  {item.name}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+
+                        </div>
+                      ))}
+
+                    </div>
+
+                  </div>
+                </div>
+              )}
+            </li>
+          ))}
+        </ul>
+
+        {/* Search */}
+        <div className="hidden lg:flex items-center flex-1 max-w-[320px] h-[46px] bg-[#f8f8f8] border border-gray-200 rounded-2xl px-4 ml-auto mr-2">
+          <i className="ri-search-line text-gray-400 text-lg"></i>
+
+          <input
+            type="text"
+            placeholder="Search toys, diapers..."
+            className="flex-1 h-full bg-transparent outline-none border-none px-3 text-sm text-black placeholder:text-gray-400"
+          />
+        </div>
+
+        {/* Desktop Actions */}
+        <div className="hidden lg:flex items-center gap-3">
+
+          <button className="w-11 h-11 rounded-xl border border-gray-200 flex items-center justify-center text-lg text-gray-600 hover:bg-gray-100 transition duration-300">
+            <i className="ri-heart-line"></i>
+          </button>
+
+          <button className="relative w-11 h-11 rounded-xl border border-gray-200 flex items-center justify-center text-lg text-gray-600 hover:bg-gray-100 transition duration-300">
+            <i className="ri-shopping-bag-line"></i>
+
+            <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-black text-white text-[10px] font-bold flex items-center justify-center">
+              2
+            </span>
+          </button>
+
+          <button className="px-5 h-11 rounded-xl bg-black text-white font-semibold hover:bg-gray-800 transition duration-300">
+            Sign In
+          </button>
+        </div>
+
+        {/* Mobile Buttons */}
+        <div className="lg:hidden flex items-center gap-2 ml-auto">
+
+          <button className="w-10 h-10 rounded-xl border border-gray-200 bg-white flex items-center justify-center text-lg text-gray-700 shadow-sm">
+            <i className="ri-search-line"></i>
+          </button>
+
+          <button className="relative w-10 h-10 rounded-xl border border-gray-200 bg-white flex items-center justify-center text-lg text-gray-700 shadow-sm">
+            <i className="ri-shopping-bag-line"></i>
+
+            <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-black text-white text-[10px] font-bold flex items-center justify-center">
+              2
+            </span>
+          </button>
+
+          <button
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className="w-10 h-10 rounded-xl border border-gray-200 bg-white flex items-center justify-center text-xl text-black shadow-sm"
+          >
+            <i className={mobileOpen ? "ri-close-line" : "ri-menu-3-line"}></i>
+          </button>
+        </div>
+      </div>
+    </motion.nav>
+  );
+}
