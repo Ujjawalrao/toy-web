@@ -7,6 +7,7 @@ import ScrollToTop from './components/ScrollToTop';
 import ScrollToTopButton from './components/ScrollToTopButton';
 import AppRoutes from './routes/routes';
 import './index.css';
+import CustomCursor from './components/CustomCursor.jsx'
 
 // Loading component for Suspense
 const LoadingFallback = () => (
@@ -33,8 +34,10 @@ requestAnimationFrame(raf);
 
   return (
     <ErrorBoundary>
+      
       <ScrollToTop />
       <Navbar />
+      <CustomCursor />
       <Suspense fallback={<LoadingFallback />}>
         <AppRoutes />
       </Suspense>

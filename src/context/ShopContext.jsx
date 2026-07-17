@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import apiService from '../utils/api';
 import fallbackProducts from '../data/products';
+import { useAuth } from './AuthContext';
 
 const ShopContext = createContext(null);
 
@@ -22,14 +23,30 @@ function normalizeProduct(product) {
   };
 }
 
+function isVisibleProduct(product) {
+  return String(product.status || 'Active').trim().toLowerCase() === 'active';
+}
+
 export function ShopProvider({ children }) {
+  const { user, isAuthenticated } = useAuth();
   const [products, setProducts] = useState(() =>
-    fallbackProducts.map(normalizeProduct),
+    fallbackProducts.map(normalizeProduct).filter(isVisibleProduct),
   );
+
+  const getStorageKey = (type) => {
+    const userKey = user?.email || user?.id || 'guest';
+    return `tinyjoy_${type}_${userKey}`;
+  };
+
+  const getLegacyStorageKey = (type) => {
+    const userKey = user?.email || user?.id || 'guest';
+    return `tinyjoy_${type}_${userKey}`;
+  };
 
   const [cart, setCart] = useState(() => {
     try {
-      const storedCart = JSON.parse(localStorage.getItem('tinyjoy_cart')) || [];
+      const storedCartKey = getStorageKey('cart');
+      const storedCart = JSON.parse(localStorage.getItem(storedCartKey) || '[]');
       return storedCart.map((item) => ({
         ...item,
         id: String(item.id),
@@ -42,7 +59,8 @@ export function ShopProvider({ children }) {
 
   const [wishlist, setWishlist] = useState(() => {
     try {
-      return (JSON.parse(localStorage.getItem('tinyjoy_wishlist')) || []).map(
+      const storedWishlistKey = getStorageKey('wishlist');
+      return (JSON.parse(localStorage.getItem(storedWishlistKey) || '[]')).map(
         (item) => ({
           ...item,
           id: String(item.id),
@@ -54,13 +72,40 @@ export function ShopProvider({ children }) {
   });
 
   useEffect(() => {
+    const storedCartKey = getStorageKey('cart');
+    const storedWishlistKey = getStorageKey('wishlist');
+
+    try {
+      const storedCart = JSON.parse(localStorage.getItem(storedCartKey) || '[]');
+      setCart(
+        storedCart.map((item) => ({
+          ...item,
+          id: String(item.id),
+          quantity: typeof item.quantity === 'number' ? item.quantity : 1,
+        }))
+      );
+
+      const storedWishlist = JSON.parse(localStorage.getItem(storedWishlistKey) || '[]');
+      setWishlist(
+        storedWishlist.map((item) => ({
+          ...item,
+          id: String(item.id),
+        }))
+      );
+    } catch {
+      setCart([]);
+      setWishlist([]);
+    }
+  }, [user?.email, user?.id, isAuthenticated]);
+
+  useEffect(() => {
     async function loadProducts() {
       try {
         const response = await apiService.get('/products');
         const fetchedProducts = response?.data?.products;
 
         if (response?.success && Array.isArray(fetchedProducts)) {
-          setProducts(fetchedProducts.map(normalizeProduct));
+          setProducts(fetchedProducts.map(normalizeProduct).filter(isVisibleProduct));
         }
       } catch (error) {
         console.warn('Unable to load products from API, using fallback data.', error);
@@ -71,25 +116,49 @@ export function ShopProvider({ children }) {
   }, []);
 
   useEffect(() => {
-    localStorage.setItem('tinyjoy_cart', JSON.stringify(cart));
-  }, [cart]);
+    if (isAuthenticated) {
+      localStorage.setItem(getStorageKey('cart'), JSON.stringify(cart));
+    } else {
+      localStorage.removeItem('tinyjoy_cart_guest');
+    }
+  }, [cart, isAuthenticated, user]);
 
   useEffect(() => {
-    localStorage.setItem('tinyjoy_wishlist', JSON.stringify(wishlist));
-  }, [wishlist]);
+    if (isAuthenticated) {
+      localStorage.setItem(getStorageKey('wishlist'), JSON.stringify(wishlist));
+    } else {
+      localStorage.removeItem('tinyjoy_wishlist_guest');
+    }
+  }, [wishlist, isAuthenticated, user]);
 
-  const addToCart = (product) => {
+  const persistOrderEntry = (entry) => {
+    try {
+      const existing = JSON.parse(localStorage.getItem('tinyjoy_admin_orders') || '[]');
+      const next = [entry, ...existing].slice(0, 100);
+      localStorage.setItem('tinyjoy_admin_orders', JSON.stringify(next));
+      window.dispatchEvent(new Event('tinyjoy-orders-updated'));
+    } catch (error) {
+      console.warn('Unable to save order entry locally.', error);
+    }
+  };
+
+  const addToCart = async (product) => {
+    const normalizedProduct = { ...product, id: String(product.id || product._id) };
+
     setCart((current) => {
-      const existing = current.find((item) => item.id === product.id);
+      const existing = current.find((item) => item.id === normalizedProduct.id);
       if (existing) {
         return current.map((item) =>
-          item.id === product.id
+          item.id === normalizedProduct.id
             ? { ...item, quantity: (item.quantity || 1) + 1 }
             : item,
         );
       }
-      return [...current, { ...product, quantity: 1, id: String(product.id) }];
+      return [...current, { ...normalizedProduct, quantity: 1, id: String(normalizedProduct.id) }];
     });
+
+    // Order persistence is handled at checkout confirmation instead of cart addition.
+    // This prevents admin orders from appearing before the user confirms their purchase.
   };
 
   const removeFromCart = (productId) => {
@@ -146,6 +215,8 @@ export function ShopProvider({ children }) {
   const isInCart = (productId) => cart.some((item) => item.id === String(productId));
   const isInWishlist = (productId) => wishlist.some((item) => item.id === String(productId));
 
+  const saveOrderEntry = (entry) => persistOrderEntry(entry);
+
   const value = useMemo(
     () => ({
       products,
@@ -160,6 +231,7 @@ export function ShopProvider({ children }) {
       removeFromWishlist,
       isInCart,
       isInWishlist,
+      saveOrderEntry,
     }),
     [cart, wishlist, products],
   );

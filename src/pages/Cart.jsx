@@ -243,7 +243,10 @@ export default function Cart() {
 
                   </div>
 
-                  <button className="mt-6 w-full rounded-xl bg-green-500 py-3 text-base font-bold text-white transition hover:bg-green-600">
+                  <button
+                    onClick={() => navigate('/checkout')}
+                    className="mt-6 w-full rounded-xl bg-green-500 py-3 text-base font-bold text-white transition hover:bg-green-600"
+                  >
                     Checkout Now
                   </button>
 
@@ -295,7 +298,10 @@ export default function Cart() {
 
             </div>
 
-            <button className="w-full rounded-xl bg-green-500 py-3 text-base font-bold text-white transition hover:bg-green-600">
+            <button
+              onClick={() => navigate('/checkout')}
+              className="w-full rounded-xl bg-green-500 py-3 text-base font-bold text-white transition hover:bg-green-600"
+            >
               Checkout Now
             </button>
 

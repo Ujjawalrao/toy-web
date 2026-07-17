@@ -241,7 +241,11 @@ export default function Signin() {
             )}
 
             <button
-              type="submit"
+              type="button"
+              onClick={(e) => {
+                e.preventDefault();
+                handleSubmit({ preventDefault: () => {} });
+              }}
               disabled={isLoading}
               className="w-full rounded-2xl bg-black px-4 py-3 text-sm font-semibold text-white transition hover:bg-gray-900 disabled:cursor-not-allowed disabled:bg-gray-400"
             >

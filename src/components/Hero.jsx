@@ -54,7 +54,7 @@ function Hero() {
   return (
     <>
       {/* HERO */}
-      <section className="px-4 pt-4 md:px-8 md:pt-6 overflow-hidden">
+      <section className="pt-4 md:px-8 md:pt-6 overflow-hidden max-w-7xl mx-auto">
 
 {/* slider bottom */}
         <div

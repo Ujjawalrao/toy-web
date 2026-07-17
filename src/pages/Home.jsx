@@ -99,19 +99,19 @@ function ProductCard({ item, onAddToCart, onView }) {
 
       <div className="p-4">
 
-        <p className="text-xs font-medium uppercase tracking-wide text-gray-400">
+        {/* <p className="text-xs font-medium uppercase tracking-wide text-gray-400">
           {item.category}
-        </p>
+        </p> */}
 
         <h3 className="mt-2 line-clamp-1 text-sm font-bold text-black md:text-base">
           {item.name}
         </h3>
 
-        <p className="mt-2 line-clamp-2 text-xs leading-6 text-gray-500 md:text-sm">
+        {/* <p className="mt-2 line-clamp-2 text-xs leading-6 text-gray-500 md:text-sm">
           {item.description}
-        </p>
+        </p> */}
 
-        <div className="mt-3 flex items-center gap-1">
+        {/* <div className="mt-3 flex items-center gap-1">
           <div className="text-yellow-500">
             ★★★★★
           </div>
@@ -119,8 +119,8 @@ function ProductCard({ item, onAddToCart, onView }) {
           <span className="text-xs text-gray-500">
             ({item.reviews || 24})
           </span>
-        </div>
-
+        </div> */}
+{/* 
         <div className="mt-4 flex items-end gap-2">
 
           <p className="text-xl font-black text-black">
@@ -133,13 +133,13 @@ function ProductCard({ item, onAddToCart, onView }) {
             </p>
           )}
 
-        </div>
+        </div> */}
 
         <div className="mt-5 flex gap-2">
 
           <button
             onClick={onAddToCart}
-            className="flex h-10 w-10 items-center justify-center rounded-md bg-black text-white transition duration-300 hover:bg-gray-800 cursor-grab"
+            className="flex h-10 w-10 items-center justify-center rounded-md bg-black text-white transition duration-300 hover:bg-gray-800 cursg"
             aria-label="Add to cart"
           >
             <i className="ri-shopping-cart-line text-lg"></i>
@@ -177,7 +177,7 @@ function SectionTitle({ title, subtitle, onViewAll }) {
           onClick={onViewAll}
           className="text-sm font-semibold text-black transition hover:opacity-70 cursor-pointer"
         >
-          View All
+          View All <i className="ri-corner-right-up-line"></i>
         </button>
       )}
     </div>
@@ -231,7 +231,7 @@ function Home() {
 
           <Container>
 
-            <SectionTitle title="Best Sellers" subtitle="Popular Products" onViewAll={() => navigate('/toys')} />
+            <SectionTitle title="Best Sellers" subtitle="" onViewAll={() => navigate('/toys')} />
 
             <div className="grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-4">
 
@@ -256,7 +256,7 @@ function Home() {
 
           <Container>
 
-            <SectionTitle title="Toy Categories" subtitle="Shop Toys" />
+            <SectionTitle title="Toy Categories" subtitle="" />
 
             <div className="relative overflow-hidden">
 
@@ -316,7 +316,7 @@ function Home() {
 
           <Container>
 
-            <SectionTitle title="Diaper Categories" subtitle="Baby Care" />
+            <SectionTitle title="Diaper Categories" subtitle="" />
 
             <div className="grid gap-5 md:grid-cols-2">
 
@@ -613,7 +613,7 @@ function Home() {
 
           <Container>
 
-            <SectionTitle title="New Arrivals" subtitle="Latest Collection" onViewAll={() => navigate('/toys')} />
+            <SectionTitle title="New Arrivals" subtitle="" onViewAll={() => navigate('/toys')} />
 
             <div className="grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-4">
 

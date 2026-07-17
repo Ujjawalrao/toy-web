@@ -38,14 +38,19 @@ class ApiService {
 
     try {
       const response = await fetch(url, finalOptions);
-      const data = await response.json().catch(() => null);
+      const jsonData = await response.json().catch(() => null);
 
       if (!response.ok) {
-        const message = data?.message || data?.error || `HTTP Error: ${response.status}`;
-        return { success: false, error: message, data };
+        const message = jsonData?.message || jsonData?.error || `HTTP Error: ${response.status}`;
+        return { success: false, error: message, data: jsonData };
       }
 
-      return { success: true, data };
+      // If the backend returns { success, data }, unwrap it
+      if (jsonData?.success !== undefined && jsonData?.data !== undefined) {
+        return { success: jsonData.success, data: jsonData.data };
+      }
+
+      return { success: true, data: jsonData };
     } catch (error) {
       console.error('API Request Error:', error);
       return { success: false, error: error.message };

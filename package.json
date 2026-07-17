@@ -12,6 +12,7 @@
   "dependencies": {
     "framer-motion": "^11.0.0",
     "lenis": "^1.3.25",
+    "leaflet": "^1.9.4",
     "lucide-react": "^0.510.0",
     "motion": "^12.42.2",
     "react": "^19.2.5",

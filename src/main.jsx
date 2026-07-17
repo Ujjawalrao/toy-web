@@ -31,10 +31,10 @@ createRoot(rootElement).render(
       <NotificationProvider>
         <AuthProvider>
           <ShopProvider>
-            <App />
+            <App />  
           </ShopProvider>
         </AuthProvider>
       </NotificationProvider>
     </BrowserRouter>
-  </StrictMode>,
+  </StrictMode>
 )

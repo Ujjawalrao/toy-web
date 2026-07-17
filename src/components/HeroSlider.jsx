@@ -1,5 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import banner1 from "../assets/homebanner/banner1.png";
+import banner2 from "../assets/homebanner/banner2.png";
+import banner3 from "../assets/homebanner/banner3.png";
 
 function HeroSlider() {
 
@@ -7,24 +10,21 @@ function HeroSlider() {
 
     {
       id: 1,
-      image:
-        "https://i.pinimg.com/736x/14/90/a5/1490a5e9cd1669fb0fb96a33886f4805.jpg",
+      image: banner1,
       title: "Welcome To ASHI Foundation",
       desc: "Providing care, support, and peaceful living for senior citizens.",
     },
 
     {
       id: 2,
-      image:
-        "https://i.pinimg.com/1200x/72/0c/74/720c7457a6af70a649613d4b7b549994.jpg",
+      image: banner2,
       title: "Comfort & Happiness",
       desc: "Creating a safe and loving environment for every resident.",
     },
 
     {
       id: 3,
-      image:
-        "https://i.pinimg.com/736x/c6/b6/a3/c6b6a36a1a9330f21d28952f35e2398d.jpg",
+      image: banner3,
       title: "Care With Respect",
       desc: "Dedicated support and emotional care for senior citizens.",
     },
