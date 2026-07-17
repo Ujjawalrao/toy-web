@@ -1,5 +1,5 @@
 import { useLocation, useNavigate } from 'react-router-dom';
-import { motion } from 'motion/react';
+import { motion } from 'framer-motion';
 import { useShop } from '../context/ShopContext';
 import ProductCard from '../components/ProductCard';
 import PageTransition from '../components/PageTransition';

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence } from "framer-motion";
 import banner1 from "../assets/homebanner/banner1.png";
 import banner2 from "../assets/homebanner/banner2.png";
 import banner3 from "../assets/homebanner/banner3.png";
